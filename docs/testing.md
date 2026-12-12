@@ -1,0 +1,31 @@
+# Acceptance and verification
+Vitest unit, Colyseus integration, Playwright E2E, dev-only simulated clients. Every test must record command, result, date, environment, evidence; never fabricate. Required eight concurrent players; 80 stretch. 60 FPS target, 30 minimum on supported test devices; 30Hz server tick generally <33.3ms, 20Hz updates; 60min continuous session; no unhandled normal errors. Test 30/80/150/250/400ms RTT, jitter, reconnect, background. Actual iOS and Android landscape touch and desktop, screenshots all screens and sizes, contrast and no clipping. Human eight-player session required before v1.0; automated bots cannot substitute.
+
+| ID | Test | Expected |
+|---|---|---|
+| AT-01 | Room create/join 1–8 | 9th rejected; name/code validation |
+| AT-02 | Unique colors and readiness | Atomic selection; reset affected readiness |
+| AT-03 | Host disconnect | Immediate ordered migration, no reclaim |
+| AT-04 | Input and collision | Independent sticks; no overlap, swept bullets and range |
+| AT-05 | Shared damage | Concurrent hits reduce one HP state |
+| AT-06 | Class abilities | Grenade equal AOE; stun immunity; strongest heal only |
+| AT-07 | Class switch | Absolute capped HP, ready ability, existing effects finish |
+| AT-08 | Eight enemies | All distinct AI, telegraphs, leashes, no drops |
+| AT-09 | Six maps | Distinct geometry, 14 CP, 3–4 min travel, 10–15 min target |
+| AT-10 | Boss attacks | All 25, phases, fair warnings, no contact damage |
+| AT-11 | Checkpoint activation | Clear encounter, all active living, half missing HP, downed teleport |
+| AT-12 | Boss lock | No exits or new CP; outsiders may enter; health retained |
+| AT-13 | Revival | Multiple helpers faster, interruption retains progress, full HP |
+| AT-14 | Ordinary wipe | 5s, restore CP stats/time, dead enemies remain, boss reset |
+| AT-15 | No CP or third wipe | Failure lobby, reset stage |
+| AT-16 | Last projectile | Victory during 5s countdown |
+| AT-17 | Disconnected damage | 30s vulnerable then diminishing protection; dead reconnect downed |
+| AT-18 | AFK/settings | No protection, fixed deadlines, downed exemption |
+| AT-19 | Empty room | Suspend simulation; deadlines continue; destroy when expired |
+| AT-20 | Crash | Restore durable snapshot without wipe penalty; outage playable |
+| AT-21 | Awards | All eligible players, join order, host skip, stats rollback |
+| AT-22 | Settings | Instant persistence, graphics parity, high contrast, preview |
+| AT-23 | PWA | Offline menus, safe updates, rotate and fullscreen fallback |
+| AT-24 | Security | Malformed/flooded/unauthorized requests rejected |
+| AT-25 | Deployment | HTTPS/WSS, cold start, maintenance, no secrets |
+| AT-26 | Load and human test | Eight simulated and eight real players; evidence; 80 stretch |
