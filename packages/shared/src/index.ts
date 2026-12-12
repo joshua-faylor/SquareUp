@@ -1,0 +1,13 @@
+export const CLASSES = ['damage', 'defense', 'support'] as const;
+export type PlayerClass = typeof CLASSES[number];
+export type Point = { x: number; y: number };
+export type PlayerStats = { damage: number; bossDamage: number; damageTaken: number; shots: number; hits: number; kills: number; healing: number; revives: number; downs: number; abilities: number; distance: number; checkpoints: number };
+export type PlayerView = { id: string; name: string; color: string; className: PlayerClass; x: number; y: number; hp: number; maxHp: number; downed: boolean; revive: number; ready: boolean; connected: boolean; host: boolean; stats: PlayerStats };
+export type InputFrame = { sequence: number; move: Point; aim: Point; firing: boolean; special?: Point };
+export type EncounterSpawn = { type: string; x: number; y: number };
+export type MapNode = { id: string; x: number; y: number; radius: number; label: string; kind: 'start'|'encounter'|'checkpoint'|'boss'; encounter?: number };
+export type MapObstacle = { x: number; y: number; w: number; h: number; shape: 'rect'|'circle' };
+export type MapData = { id:string; name:string; boss:string; floor:string; accent:string; difficulty:string; checkpoints:number; travelMinutes:number; width:number; height:number; nodes:MapNode[]; links:[string,string][]; obstacles:MapObstacle[]; encounters:EncounterSpawn[][]; description:string };
+export type GameEvent = { id:string; type:string; at:number; x?:number; y?:number; owner?:string; target?:string; data?:Record<string,unknown> };
+export type Award = { title:string; metric:keyof PlayerStats; direction:'high'|'low'; minimum?:number; fallback?:boolean };
+export const emptyStats = (): PlayerStats => ({ damage:0,bossDamage:0,damageTaken:0,shots:0,hits:0,kills:0,healing:0,revives:0,downs:0,abilities:0,distance:0,checkpoints:0 });

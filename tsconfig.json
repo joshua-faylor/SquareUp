@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/shared" },
+    { "path": "packages/game-data" },
+    { "path": "packages/simulation" },
+    { "path": "apps/server" },
+    { "path": "apps/client" }
+  ]
+}

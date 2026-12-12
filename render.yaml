@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: squareup-server
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm --workspace @squareup/server run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: CLIENT_ORIGINS
+        value: https://joshua-faylor.github.io
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
