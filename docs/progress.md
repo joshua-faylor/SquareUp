@@ -12,17 +12,17 @@ Updated 2026-12-11 (America/Denver). The implementation has reached a local rele
 | 4. Maps and progression | Complete locally | Six map definitions, checkpoint encounters, class-switch checkpoint rules, room progression and stage stats. Geometry and numerical tuning still need human playtests. |
 | 5. Bosses | Complete locally | Six bosses, 25 named attack definitions, phases, warning shapes and attack-specific server damage. Balance and device performance remain to be measured with players. |
 | 6. UI and visual QA | Complete locally | Home, lobby, guide, settings and gameplay; desktop and mobile layouts were inspected and corrected at phone portrait and landscape sizes. |
-| 7. Reliability | Implemented; external config pending | 210-second reconnect window, resume token flow, host migration, crash snapshot store, TTLs, tombstones and Supabase migration. Schema applied; Render still needs secret configuration. Crash recovery against a configured Supabase instance has not been exercised. |
-| 8. PWA and hosted RC | Prepared; awaiting publication approval | Manifest, offline shell, icons, cache, CI and manual Pages workflow; Render free blueprint. No remote repository, Pages deployment or Render service exists yet. |
-| 9. Production verification | Not started | Complete the 26-item acceptance matrix, real iOS/Android and eight-human playtests, fix observed issues, then seek separate v1.0 approval. |
+| 7. Reliability | Implemented; recovery config pending | 210-second reconnect window, resume token flow, host migration, crash snapshot store, TTLs, tombstones and Supabase migration. Schema applied; Render service is live, but owner entry of the service-role key and crash-recovery failure injection remain. |
+| 8. PWA and hosted RC | Complete | Public repository, GitHub Pages and Render free service are live. Health check passed. Browser smoke test created a room, marked ready, started a stage and rendered the arena. Room-state initialization fix is in commit `d02008e`; a follow-up safe-leave/lifecycle-message fix is pending hosted verification. |
+| 9. Production verification | In progress | Automated checks pass. Complete remaining acceptance matrix items, configure and test crash recovery, run actual iOS/Android and eight-human playtests, fix observed issues, then seek separate v1.0 approval. |
 
 ## Completed decisions
 
 - Stayed with the documented free stack: static client, free Node WebSocket service, and free Supabase recovery storage.
 - Kept reconstructed game content labeled as implementation decisions rather than historical approval.
 - Added recovery only behind server credentials; no browser code receives the Supabase service role.
-- Did not create a paid service, expose secrets, or publish a production deployment.
+- Used the free GitHub Pages, Render and Supabase tiers; no paid service or secret was published.
 
 ## Current gate
 
-Local implementation and checks are reviewable. The project instructions require approval before hosting/publication. At the end of this local milestone, request approval to create/publish the GitHub repository and hosted release candidate, then configure Render with Supabase credentials through its secret settings. Do not certify v1.0 until the eight-human playtest and fixes are complete.
+The hosted RC is reviewable, with owner-only setup still required for Supabase recovery. Do not certify v1.0 until the service credential is configured and recovery tested, the eight-human playtest and actual device coverage are complete, and the resulting issues are fixed.

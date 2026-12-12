@@ -1,9 +1,9 @@
 # Known issues and release gates
 
-- **No hosted release candidate yet.** GitHub repository/Pages publication and Render service creation are pending owner approval. Render currently has no services. A hosted deployment requires release approval.
-- **Supabase runtime credentials are not configured.** The room-recovery schema is applied to the `SQUAREUP` project, but the server does not have its URL/service-role secret. The recovery code is therefore disabled until those secrets are installed in Render. Do not put them in source or chat.
+- **Crash recovery awaits owner secret entry.** The room-recovery schema is applied to the `SQUAREUP` project and the free Render service is live, but recovery remains disabled until the owner enters the service-role key in Render environment settings. Keep the key out of source and chat.
 - **Crash recovery is not integration-tested against Supabase.** Local reconnect and room membership are tested; crash snapshot restoration, expiry cleanup and recovery with real credentials still need a failure-injection run.
-- **Coverage is early.** Eight automated tests pass, but the 26-item acceptance plan is incomplete. Mobile layouts were inspected in browser viewports, not on actual iOS/Android devices. No 60-minute/load/latency sweep or eight-human session has happened.
+- **Coverage is early.** Eleven automated tests pass, but the 26-item acceptance plan is incomplete. Mobile layouts were inspected in browser viewports, not on actual iOS/Android devices. No 60-minute/load/latency sweep or eight-human session has happened.
+- **Aged room reconnect path needs a fresh check.** Refreshing a test room after its server deployment returned a CORS/522 error for the stale Colyseus session before a new room could be created. The live new-room/lobby/stage flow works; repeat a refresh/rejoin test with a fresh session and document the outcome.
 - **Balance is unmeasured.** Encounter composition, travel lengths, boss timings, enemy counts, revive speed and ability values have not been tuned with group play. Record measured changes after playtests.
 - **Reconstructed source tables.** Exact historical enemy, award, attack and geometry tables were unavailable. Current content follows labeled implementation baselines in `docs/decisions.md`; review with the owner/playtesters before v1.0.
 - **Large lazy gameplay bundle.** Phaser gameplay chunk is about 1.50 MB minified/346 kB gzip and triggers Vite's chunk-size advisory. It is loaded only on gameplay screens, but lower-end phone loading should be checked.

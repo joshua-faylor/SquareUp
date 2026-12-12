@@ -7,7 +7,7 @@
 - Temporary crash recovery: Supabase free project. Migration `supabase/migrations/202612110001_room_recovery.sql` is applied to the healthy `SQUAREUP` project. Runtime keys are not in source.
 - Total hosting budget: $0. No paid upgrades or add-ons.
 
-The user requested GitHub connector work under `joshua-faylor` and the logged-in Chrome sessions for Supabase/Render. The Supabase migration is applied. Render currently has no services and there is no published repository or hosted client. The workspace instructions require approval before publication/deployment; stop before creating/publishing a service. After approval, create/connect the repository, set Pages source and secrets, create the free Render blueprint, set `VITE_SERVER_URL`, `CLIENT_ORIGINS`, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, then run the hosted checks. The Supabase service key must only be entered in Render secret settings and must never be committed or sent in chat.
+The source repository is [joshua-faylor/SquareUp](https://github.com/joshua-faylor/SquareUp); the published client is [GitHub Pages](https://joshua-faylor.github.io/SquareUp/), and the free authoritative server health endpoint is [Render](https://squareup-server.onrender.com/health). The Supabase migration is applied in the healthy `SQUAREUP` project. Live health and browser create-room/lobby/stage checks have passed. The Supabase URL is a public project identifier; the service-role key remains owner-entered in Render’s secret settings and must never be committed or sent in chat. Until the owner adds that key, the service continues to host multiplayer but optional crash recovery is disabled.
 
 ## Runtime configuration
 
@@ -23,4 +23,4 @@ Render free services can sleep/restart and cause cold-start delays; there is no 
 
 The manifest, install icons, offline app shell and six local map assets are prepared. Offline access is limited to home/help/settings; rooms still require the server. Cache versions need review when deploying client/server protocol changes. CI runs lint/build/tests on pushes and PRs; Pages deployment remains manual.
 
-No GitHub repository or Render service exists yet. Once release approval arrives, deploy the hosted RC, exercise health/cold-start/reconnect/security, and capture live screenshots before asking eight people to play. Do not certify v1.0 until the eight-human playtest issues are fixed and owner approval is granted.
+The hosted RC is live and deploys remain manual for GitHub Pages; Render service changes require a dashboard deploy. Health and room creation/readiness/stage launch were smoke-tested. Retest stale-token reconnect, configure and failure-test crash recovery after owner secret entry, then complete security/load/device checks and the eight-human test. Do not certify v1.0 until the playtest issues are fixed and owner approval is granted.

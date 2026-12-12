@@ -1,6 +1,6 @@
 # Milestones and acceptance plan
 
-Milestone status and evidence are tracked in [progress.md](progress.md). Local milestones 1–6 are implemented; reliability code and Supabase schema are prepared, while credentials and crash-failure injection remain. Hosted RC publication awaits owner approval. Milestones 9 and v1.0 remain gated on actual device coverage and the eight-human playtest.
+Milestone status and evidence are tracked in [progress.md](progress.md). Core milestones 1–8 are implemented and the hosted RC is live. Owner entry of the Supabase secret, crash-failure injection, remaining acceptance checks, actual device coverage and the eight-human playtest remain before v1.0.
 
 ## Acceptance and verification
 
