@@ -3,6 +3,7 @@ import { Client, type Room } from '@colyseus/sdk';
 import QRCode from 'qrcode';
 import type { MapData,PlayerClass } from '@squareup/shared';
 import { AWARDS,CLASSES_DATA,MAPS,PALETTE } from '@squareup/game-data';
+import { collectionSnapshot } from './state.js';
 const GameView=lazy(()=>import('./GameView.js').then(module=>({default:module.GameView})));
 
 type Player={id:string;name:string;color:string;className:PlayerClass;x:number;y:number;hp:number;maxHp:number;ready:boolean;host:boolean;connected:boolean;downed:boolean;switchedAtCheckpoint:number;damage:number;kills:number;healing:number;revives:number};
@@ -30,7 +31,7 @@ export function App(){
  useEffect(()=>{const token=sessionStorage.getItem('squareup.reconnectionToken');if(!token)return;setBusy(true);client.reconnect<State>(token).then(connect).catch(async()=>{sessionStorage.removeItem('squareup.reconnectionToken');const code=sessionStorage.getItem('squareup.roomCode');const recoveryToken=sessionStorage.getItem('squareup.recoveryToken');if(code&&recoveryToken){try{const root=baseUrl().replace(/^ws/,'http');const response=await fetch(`${root}/room/${code}`);if(!response.ok)throw new Error('saved room unavailable');const data=await response.json() as {roomId:string};const resumed=await client.joinById<State>(data.roomId,{name:localStorage.getItem('squareup.name')??'Player',recoveryToken});connect(resumed);return;}catch{sessionStorage.removeItem('squareup.recoveryToken');}}setBusy(false);setError('Your previous room has expired. Create a new room or enter a fresh code.');});},[client]);
  useEffect(()=>{const onInstall=(event:Event)=>{event.preventDefault();setInstallEvent(event);};window.addEventListener('beforeinstallprompt',onInstall);const onResize=()=>setCurrentUrl(location.href);window.addEventListener('popstate',onResize);return()=>{window.removeEventListener('beforeinstallprompt',onInstall);window.removeEventListener('popstate',onResize);};},[]);
  useEffect(()=>{localStorage.setItem('squareup.settings',JSON.stringify(settings));},[settings]);
- useEffect(()=>{if(!room)return;const update=()=>{const s=room.state as State;setState({...s,players:new Map([...s.players].map(([id,p])=>[id,{...p}]))});};update();const interval=setInterval(update,80);const cleanup=()=>clearInterval(interval);return()=>{cleanup();};},[room]);
+ useEffect(()=>{if(!room)return;const update=()=>{const s=room.state as State|undefined;if(!s?.players)return;setState({...s,players:collectionSnapshot<Player>(s.players)});};update();const interval=setInterval(update,80);const cleanup=()=>clearInterval(interval);return()=>{cleanup();};},[room]);
  useEffect(()=>{if(!room)return;const offs:(()=>void)[]=[];
   offs.push(room.onMessage('victory',(data:any)=>{setAward(data);setStatus('Stage clear!');}));
   offs.push(room.onMessage('telegraph',(data:any)=>{setTelegraph({...data,until:Date.now()+data.duration*1000});}));
