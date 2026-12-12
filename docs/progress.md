@@ -26,3 +26,5 @@ Updated 2026-12-11 (America/Denver). The implementation has reached a local rele
 ## Current gate
 
 The hosted RC is reviewable at [GitHub Pages](https://joshua-faylor.github.io/SquareUp/), with the public source at [GitHub](https://github.com/joshua-faylor/SquareUp). Owner-only setup is still required to enable Supabase recovery: the service-role key must be entered directly in Render's secret settings, never shared in chat or source. Do not certify v1.0 until crash recovery is tested, device coverage and the eight-human playtest are complete, and the resulting issues are fixed.
+
+The facilitator checklist for the eight-person/60-minute/device playtest is in `docs/playtest-guide.md`. Render's environment editor is staged with `SUPABASE_SERVICE_ROLE_KEY` as the key name and an empty value; the owner must enter the value and save/redeploy before recovery can be tested.

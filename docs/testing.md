@@ -1,4 +1,7 @@
 # Acceptance and verification
+
+The hosted human-session procedure is documented in [`docs/playtest-guide.md`](playtest-guide.md).
+
 Vitest unit, Colyseus integration, Playwright E2E, dev-only simulated clients. Every test must record command, result, date, environment, evidence; never fabricate. Required eight concurrent players; 80 stretch. 60 FPS target, 30 minimum on supported test devices; 30Hz server tick generally <33.3ms, 20Hz updates; 60min continuous session; no unhandled normal errors. Test 30/80/150/250/400ms RTT, jitter, reconnect, background. Actual iOS and Android landscape touch and desktop, screenshots all screens and sizes, contrast and no clipping. Human eight-player session required before v1.0; automated bots cannot substitute.
 
 | ID | Test | Expected |
